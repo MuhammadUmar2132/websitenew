@@ -144,54 +144,29 @@ const About = () => {
           <div className="w-20 h-1 bg-indigo-600 mx-auto"></div>
         </motion.div>
 
-        <div className="flex flex-col md:flex-row items-center">
-          {/* Profile Image + Floating Circles */}
+        <div className="flex flex-col md:flex-row items-center gap-10">
+          {/* Profile Image + Glow Effect */}
           <motion.div
             initial={{ opacity: 0, x: -50 }}
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6 }}
             viewport={{ once: true }}
-            className="md:w-1/3 mb-10 md:mb-0 relative"
+            className="w-full md:w-5/12 mb-8 md:mb-0 relative flex justify-center"
           >
-            <div className="relative w-64 h-64 mx-auto rounded-full overflow-hidden border-4 border-indigo-500 z-10">
+            <div className="relative w-full max-w-[340px] aspect-[2/3] mx-auto rounded-3xl overflow-hidden border-2 border-indigo-500/40 shadow-2xl shadow-indigo-500/25 z-10 group bg-gray-800">
               <Image
-                src="/p.jpg"
-                alt="Profile"
-                width={256}
-                height={256}
-                className="w-full h-full object-cover"
+                src="/about.jpg"
+                alt="Muhammad Umar - Full Stack Developer"
+                fill
+                className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
                 priority
+                sizes="(max-width: 768px) 100vw, 340px"
               />
+              <div className="absolute inset-0 bg-gradient-to-t from-gray-950/30 via-transparent to-transparent pointer-events-none"></div>
             </div>
 
-            {/* Floating decorative circles */}
-            <motion.div
-              animate={{
-                rotate: 360,
-                transition: { duration: 30, repeat: Infinity, ease: "linear" },
-              }}
-              className="absolute inset-0 flex items-center justify-center"
-            >
-              {randomValues.map((val, i) => (
-                <motion.div
-                  key={i}
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ delay: i * 0.1 }}
-                  className="absolute rounded-full bg-indigo-500/20 backdrop-blur-sm"
-                  style={{
-                    width: `${val.width}px`,
-                    height: `${val.height}px`,
-                    left: `${
-                      50 + Math.cos((i / skills.length) * Math.PI * 2) * 100
-                    }px`,
-                    top: `${
-                      50 + Math.sin((i / skills.length) * Math.PI * 2) * 100
-                    }px`,
-                  }}
-                />
-              ))}
-            </motion.div>
+            {/* Glowing Backdrop Halo */}
+            <div className="absolute -inset-4 bg-indigo-600/20 rounded-3xl blur-2xl -z-0 pointer-events-none"></div>
           </motion.div>
 
           {/* Text & Skills */}
@@ -200,13 +175,13 @@ const About = () => {
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6 }}
             viewport={{ once: true }}
-            className="md:w-2/3 md:pl-12"
+            className="w-full md:w-7/12"
           >
             <h3 className="text-2xl font-semibold text-white mb-4">Who am I?</h3>
-            <p className="text-white mb-6">
-              I&apos;m a dedicated <span className="text-indigo-400 font-semibold">MERN Stack & Full Stack Developer</span> with 3.5 years of professional experience building scalable, responsive, and high-performance web applications. I specialize in developing interactive user interfaces with React.js & Next.js, and robust backend services and RESTful APIs using Node.js & Express.js.
+            <p className="text-gray-300 mb-6 leading-relaxed">
+              I&apos;m a dedicated <span className="text-indigo-400 font-semibold">MERN Stack & Full Stack Developer</span> with 2.5 years of professional experience building scalable, responsive, and high-performance web applications. I specialize in developing interactive user interfaces with React.js & Next.js, and robust backend services and RESTful APIs using Node.js & Express.js.
             </p>
-            <p className="text-white mb-8">
+            <p className="text-gray-300 mb-8 leading-relaxed">
               My expertise covers database architecture & optimization with MongoDB and PostgreSQL (SQL & NoSQL), secure authentication (JWT), third-party API and payment gateway integrations, TypeScript, Redux Toolkit, and containerized deployments using Docker and AWS. I focus on writing clean, maintainable code, debugging and troubleshooting, and collaborating effectively using Git & GitHub.
             </p>
 

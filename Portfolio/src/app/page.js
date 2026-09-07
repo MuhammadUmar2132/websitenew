@@ -20,7 +20,6 @@ import ThreeScene from './components/ThreeScene'
 function page() {
   return (
    <>
-   <Navbar/>
    <Hero/>
    <About/>
    <Services/>

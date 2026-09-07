@@ -9,4 +9,4 @@ const ContactSchema = new mongoose.Schema({
   notes: { type: String, default: '' }
 }, { timestamps: true });
 
-module.exports = mongoose.model('Contact', ContactSchema);
+module.exports = mongoose.models.Contact || mongoose.model('Contact', ContactSchema);

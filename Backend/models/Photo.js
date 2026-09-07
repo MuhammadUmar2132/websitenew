@@ -8,4 +8,4 @@ const PhotoSchema = new mongoose.Schema({
   cloudinaryId: { type: String, required: true }
 }, { timestamps: true });
 
-module.exports = mongoose.model('Photo', PhotoSchema);
+module.exports = mongoose.models.Photo || mongoose.model('Photo', PhotoSchema);

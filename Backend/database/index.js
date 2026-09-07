@@ -44,7 +44,7 @@ const seedAdminUser = async () => {
     }
 };
 
-const Photo = require('../models/photo');
+const Photo = require('../models/Photo');
 
 const seedDefaultProjects = async () => {
     try {

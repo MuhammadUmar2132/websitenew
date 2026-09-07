@@ -10,4 +10,4 @@ const refreshTokenSchema = Schema({
 
 );
 
-module.exports = mongoose.model('RefreshToken', refreshTokenSchema, 'tokens');
+module.exports = mongoose.models.RefreshToken || mongoose.model('RefreshToken', refreshTokenSchema, 'tokens');
